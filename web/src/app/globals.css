@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+/* ParseIQ design tokens — light theme only (see PROJECT_SPEC.md §1).
+   No prefers-color-scheme rules anywhere, so OS dark mode never applies. */
+:root {
+  color-scheme: light;
+  --piq-bg: #faf8f2;
+  --piq-surface: #ffffff;
+  --piq-surface-2: #f5f0e7;
+  --piq-orange: #f26a32;
+  --piq-orange-deep: #e84f20;
+  --piq-yellow: #ffb52e;
+  --piq-yellow-light: #fff0c2;
+  /* Readable text on the light-yellow AI surfaces (4.5:1 on #FFF0C2). */
+  --piq-yellow-ink: #8a5a00;
+  --piq-text: #29251f;
+  --piq-text-muted: #6f675d;
+  --piq-border: #eae3d8;
+  --piq-muted-bg: #f3e9d9;
+  --piq-success: #27966b;
+  --piq-error: #d94a42;
+  --piq-info: #2b6cb0;
+}
+
+@theme inline {
+  --color-bg: var(--piq-bg);
+  --color-surface: var(--piq-surface);
+  --color-surface-2: var(--piq-surface-2);
+  --color-brand: var(--piq-orange);
+  --color-brand-deep: var(--piq-orange-deep);
+  --color-accent: var(--piq-yellow);
+  --color-accent-light: var(--piq-yellow-light);
+  --color-accent-ink: var(--piq-yellow-ink);
+  --color-ink: var(--piq-text);
+  --color-ink-muted: var(--piq-text-muted);
+  --color-line: var(--piq-border);
+  --color-muted: var(--piq-muted-bg);
+  --color-success: var(--piq-success);
+  --color-danger: var(--piq-error);
+  --color-info: var(--piq-info);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+  --radius-card: 14px;
+  --shadow-card: 0 1px 2px rgb(41 37 31 / 0.04), 0 4px 16px rgb(41 37 31 / 0.06);
+  --shadow-float: 0 12px 32px -8px rgb(41 37 31 / 0.25);
+}
+
+body {
+  background: var(--piq-bg);
+  color: var(--piq-text);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Metadata — file size, word count, timestamps — uses the mono face. */
+.font-mono,
+code,
+kbd {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-feature-settings: "tnum";
+}
+
+::selection {
+  background: var(--piq-yellow-light);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--piq-orange);
+  outline-offset: 2px;
+}
+
+/* The editing surface shows focus through the caret and the save indicator;
+   a ring around the whole page would dominate the document. */
+.ProseMirror:focus,
+.ProseMirror:focus-visible {
+  outline: none;
+}
+
+/* A warm, unobtrusive scrollbar instead of the default grey. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d9d0c2 transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #d9d0c2;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #c4b9a8;
+  background-clip: padding-box;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Shared document typography: the editor surface and the preview reader. */
+.prose-piq {
+  font-size: 15px;
+  line-height: 1.75;
+}
+.prose-piq > * + * {
+  margin-top: 0.85em;
+}
+.prose-piq h1 {
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-top: 1.4em;
+}
+.prose-piq h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 1.6em;
+}
+.prose-piq h3 {
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin-top: 1.4em;
+}
+.prose-piq h1:first-child,
+.prose-piq h2:first-child,
+.prose-piq h3:first-child {
+  margin-top: 0;
+}
+.prose-piq ul,
+.prose-piq ol {
+  padding-left: 1.4em;
+}
+.prose-piq ul {
+  list-style: disc;
+}
+.prose-piq ol {
+  list-style: decimal;
+}
+.prose-piq li + li {
+  margin-top: 0.3em;
+}
+.prose-piq a {
+  color: var(--piq-orange-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-piq blockquote {
+  border-left: 3px solid var(--piq-yellow);
+  padding-left: 1em;
+  color: var(--piq-text-muted);
+}
+.prose-piq code {
+  background: var(--piq-muted-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  font-size: 0.9em;
+}
+.prose-piq pre {
+  background: var(--piq-text);
+  color: #f6f2ea;
+  padding: 1em 1.2em;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+.prose-piq pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+.prose-piq hr {
+  border: 0;
+  border-top: 1px solid var(--piq-border);
+}
+.prose-piq table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+.prose-piq th,
+.prose-piq td {
+  border: 1px solid var(--piq-border);
+  padding: 0.5em 0.7em;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-piq th {
+  background: var(--piq-surface-2);
+  font-weight: 600;
+}
+.prose-piq img {
+  max-width: 100%;
+  border-radius: 12px;
+}
+.prose-piq ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+.prose-piq ul[data-type="taskList"] li {
+  display: flex;
+  gap: 0.55em;
+  align-items: flex-start;
+}
+.prose-piq ul[data-type="taskList"] li > div {
+  flex: 1;
+}
+.prose-piq ul[data-type="taskList"] input[type="checkbox"] {
+  margin-top: 0.42em;
+  accent-color: var(--piq-orange);
+}
+
+/* TipTap placeholder on an empty document. */
+.prose-piq p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--piq-text-muted);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* The column the cursor sits in, while a table cell is selected. */
+.prose-piq .selectedCell::after {
+  background: rgb(242 106 50 / 0.12);
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.prose-piq table {
+  position: relative;
+}
+.prose-piq td,
+.prose-piq th {
+  position: relative;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

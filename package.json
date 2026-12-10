@@ -1,27 +1,26 @@
 {
-  "name": "web",
-  "version": "0.1.0",
+  "name": "parseiq",
+  "version": "1.0.0",
   "private": true,
+  "description": "ParseIQ — AI document workspace. The API lives in api/, the Next.js app in web/.",
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "npm --prefix api run dev",
+    "dev:web": "npm --prefix web run dev",
+    "stop": "node scripts/stop.mjs",
+    "install:all": "npm --prefix api install && npm --prefix web install",
+    "build": "npm --prefix api run build && npm --prefix web run build",
+    "build:api": "npm --prefix api run build",
+    "build:web": "npm --prefix web run build",
+    "start:api": "npm --prefix api start",
+    "start:web": "npm --prefix web start",
+    "typecheck": "npm --prefix api run typecheck && npm --prefix web run typecheck",
+    "lint": "npm --prefix web run lint",
+    "test": "npm --prefix api test",
+    "e2e": "npm --prefix e2e run all"
   },
-  "dependencies": {
-    "lucide-react": "^1.75.0",
-    "next": "16.4.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
-  },
-  "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+  "engines": {
+    "node": ">=24"
   }
 }

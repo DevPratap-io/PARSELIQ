@@ -1,0 +1,18 @@
+{
+  "name": "parseiq-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser checks that drive the running app in real Chrome.",
+  "scripts": {
+    "flow": "node flow.mjs",
+    "mobile": "node mobile.mjs",
+    "pdf": "node pdf.mjs",
+    "rewrite": "node rewrite.mjs",
+    "toolbar": "node toolbar.mjs",
+    "all": "node flow.mjs && node mobile.mjs && node pdf.mjs && node rewrite.mjs && node toolbar.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}
